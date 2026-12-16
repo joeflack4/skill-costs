@@ -85,4 +85,8 @@ jobs:
           REGION: ${{ secrets.GCP_REGION }}
           BUILDER_SA: ${{ secrets.GCP_BUILDER_SA }}
           RUNTIME_SA: ${{ secrets.GCP_RUNTIME_SA }}
-        run: bash scripts/deploy.sh
+          WIF_PROVIDER: ${{ secrets.GCP_WIF_PROVIDER }}
+        run: |
+          # The service's address contains the project number, so hide that in the log too.
+          echo "::add-mask::$(cut -d/ -f2 <<<"$WIF_PROVIDER")"
+          bash scripts/deploy.sh
