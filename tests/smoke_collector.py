@@ -1,5 +1,5 @@
 """Runs the collector as a person would, against a tiny stand-in dashboard, on whatever system this is. Needs no packages."""
-import http.server, json, os, subprocess, sys, tempfile, threading
+import http.server, json, os, shutil, subprocess, sys, tempfile, threading
 from pathlib import Path
 
 SCRIPT = Path(__file__).parent.parent / "collector" / "skill_costs.py"
@@ -44,7 +44,9 @@ with tempfile.TemporaryDirectory() as folder:
     assert [(path, good) for path, good, _ in got] == [("/api/heartbeat", True), ("/api/ingest", True)]
     assert got[1][2]["requests"][0]["skill"] == "tidy" and "private" not in json.dumps(got)
     if os.environ.get("CI"):  # real background jobs only on throwaway machines
-        if not (sys.platform.startswith("linux") and not __import__("shutil").which("crontab")):
+        if sys.platform.startswith("linux") and not shutil.which("crontab"):
+            print("no cron here, so `install` was not tested")
+        else:
             command("install")
     command("uninstall")
     assert "missing" in command("status")

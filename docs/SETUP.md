@@ -69,7 +69,7 @@ The token is kept in `~/.skill-costs/token`, readable only by you. The job uses 
 
 If nothing arrives, read `~/.skill-costs/collector.log` (Windows: `%USERPROFILE%\.skill-costs\collector.log`).
 
-**What was tested:** the whole process, on a real macOS computer. On Windows and Linux, automated tests run `setup`, `run`, `install` and `uninstall` on GitHub's computers with Python 3.9 and 3.13. The repeating job wasn't watched over time there.
+**What was tested:** the whole process, on a real macOS computer. On Windows and Linux, automated tests run `setup`, `run`, `install` and `uninstall` on GitHub's computers with Python 3.13, and 3.9 on Windows. The repeating job wasn't watched over time there.
 
 ## Host the dashboard
 
