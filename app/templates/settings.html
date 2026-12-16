@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Skill costs</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/app.css">
+<script src="/static/theme.js"></script>
+<script type="module" src="/static/settings.js"></script>
+</head>
+<body>
+<header class="max-w-6xl mx-auto px-4 pt-5 flex flex-wrap items-center gap-2">
+  <h1 class="text-lg font-semibold mr-auto"><a href="/">Skill costs</a></h1>
+  <button id="theme" class="button" type="button" aria-label="Switch between light and dark" title="Light / dark">◐</button>
+  <a class="button" href="/">Dashboard</a>
+  <form method="post" action="/logout"><button class="button">Log out</button></form>
+</header>
+<main class="max-w-3xl mx-auto p-4 pb-12 grid gap-4">
+  <p id="failed" class="card text-sm" role="alert" hidden></p>
+  <section id="token-box" class="card" hidden>
+    <h2 class="font-semibold">This computer’s token</h2>
+    <p class="text-sm text-quiet">It’s shown once. Copy it now and paste it when the setup command asks.</p>
+    <div class="flex flex-wrap gap-2 my-3"><input id="token" class="control grow" type="password" readonly autocomplete="off" aria-label="Token"><button id="copy" class="button primary" type="button">Copy</button><button id="hide" class="button" type="button">Done</button></div>
+    <p id="token-next" class="text-sm break-words"></p>
+  </section>
+  <section class="card">
+    <h2 class="font-semibold">Computers</h2>
+    <ul id="computers" class="my-2"></ul>
+    <form data-action="add_computer" class="flex flex-wrap gap-2">
+      <input class="control grow" name="name" placeholder="Name, such as “Laptop”" aria-label="Computer name" required maxlength="60">
+      <select class="control" name="kind" aria-label="Type"><option value="collector">Computer</option><option value="telemetry">Cloud telemetry</option></select>
+      <button class="button primary">Add</button>
+    </form>
+  </section>
+  <section class="card">
+    <h2 class="font-semibold">Skill aliases</h2>
+    <p class="text-sm text-quiet"><code>plugin:skill</code> and <code>skill</code> already count as one. Add an alias when a skill was renamed, or to keep two skills apart by giving the full <code>plugin:skill</code> name its own.</p>
+    <ul id="aliases" class="my-2"></ul>
+    <form data-action="set_alias" class="flex flex-wrap gap-2">
+      <input class="control grow" name="alias" list="known-skills" placeholder="Reported name" aria-label="Reported name" required>
+      <input class="control grow" name="skill" list="known-skills" placeholder="Count it as" aria-label="Count it as" required>
+      <button class="button primary">Save</button>
+    </form>
+  </section>
+  <section class="card">
+    <h2 class="font-semibold">Scheduled tasks</h2>
+    <p class="text-sm text-quiet">A scheduled run counts toward the first skill it uses. Set a different skill here.</p>
+    <ul id="tasks" class="my-2"></ul>
+    <form data-action="set_task" class="flex flex-wrap gap-2">
+      <input class="control grow" name="task" list="known-tasks" placeholder="Task" aria-label="Task" required>
+      <input class="control grow" name="skill" list="known-skills" placeholder="Skill" aria-label="Skill" required>
+      <button class="button primary">Save</button>
+    </form>
+  </section>
+  <datalist id="known-skills"></datalist><datalist id="known-tasks"></datalist>
+</main>
+</body>
+</html>

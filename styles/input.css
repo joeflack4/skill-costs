@@ -1,0 +1,49 @@
+@import "tailwindcss" source(none);
+@source "../app/templates/*.html";
+@source "../app/static/*.js";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme inline {
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-quiet: var(--quiet);
+  --color-line: var(--line);
+  --color-track: var(--track);
+  --color-accent: var(--slot-1);
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Skill colours in an order checked for colour-blind separation; dark mode has its own steps. */
+@layer base {
+  :root {
+    color-scheme: light;
+    --page: #f9f9f9; --card: #ffffff; --ink: #191919; --quiet: #666666; --line: #e7e7e7; --track: #efefef; --axis: #c2c2c2;
+    --slot-1: #257de0; --slot-2: #f47230; --slot-3: #00b894; --slot-4: #f2a600;
+    --slot-5: #ee7fac; --slot-6: #008a17; --slot-7: #6a4ce2; --slot-8: #ec4647;
+    --other: #8b8f98; --none: #cfd2d8; --on-none: #191919; --bad: #b3261e; --warn: #fbb315;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #0b0b0b; --card: #191919; --ink: #efefef; --quiet: #9c9c9c; --line: #303030; --track: #2a2a2a; --axis: #474747;
+    --slot-1: #338ced; --slot-2: #e76624; --slot-3: #00a888; --slot-4: #d28e05;
+    --slot-5: #e24d8b; --slot-6: #0aac23; --slot-7: #9887ef; --slot-8: #eb6263;
+    --other: #7d828c; --none: #4a4d54; --on-none: #efefef; --bad: #f2837c;
+  }
+  body { @apply bg-page text-ink font-sans antialiased; }
+  button, select, summary, label { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--slot-1); outline-offset: 2px; }
+}
+
+@layer components {
+  .card { @apply bg-card border border-line rounded-xl p-4 sm:p-6; }
+  .control, .button { @apply bg-card border border-line rounded-lg px-3 h-10 text-sm text-ink max-w-full; }
+  .button { @apply inline-flex items-center hover:bg-track; }
+  .primary { @apply bg-ink text-card border-ink hover:bg-ink hover:opacity-85; }
+  .num { @apply text-right tabular-nums whitespace-nowrap; }
+  .swatch { @apply inline-block size-3 rounded-[3px] shrink-0; }
+  th { @apply text-left font-medium text-quiet; }
+  td, th { @apply py-2 pr-4 last:pr-0 align-top; }
+}
+@media (forced-colors: active) { .fill { forced-color-adjust: none; } }

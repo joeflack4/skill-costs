@@ -1,0 +1,10 @@
+/*
+!/app/
+!/styles/
+!/Dockerfile
+!/.dockerignore
+!/requirements.txt
+!/package.json
+!/package-lock.json
+__pycache__/
+/app/static/app.css

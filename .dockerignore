@@ -1,0 +1,8 @@
+*
+!app
+!styles
+!requirements.txt
+!package.json
+!package-lock.json
+**/__pycache__
+app/static/app.css
