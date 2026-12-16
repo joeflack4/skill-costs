@@ -85,7 +85,11 @@ You need a GitHub account, a [Google Cloud](https://console.cloud.google.com) pr
 gh repo fork joeflack4/skill-costs --clone && cd skill-costs
 gh repo set-default YOUR_GITHUB_NAME/skill-costs   # so later commands use your copy, not the original
 gcloud auth login --update-adc
+gcloud auth application-default set-quota-project YOUR_PROJECT
+gcloud services enable cloudresourcemanager.googleapis.com serviceusage.googleapis.com --project YOUR_PROJECT
 ```
+
+The last line turns on two free Google services that Terraform needs.
 
 On GitHub, open your copy's **Actions** tab and turn workflows on.
 
