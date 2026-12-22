@@ -17,7 +17,8 @@ from . import auth, ingest, report
 from .names import full_name
 
 HERE = Path(__file__).parent
-PAGES = {name: (HERE / "templates" / f"{name}.html").read_text() for name in ("login", "index", "settings")}
+NOTICE = (HERE / "templates" / "_moved.html").read_text().strip()  # shown at the top of every page
+PAGES = {name: (HERE / "templates" / f"{name}.html").read_text().replace("{{notice}}", NOTICE) for name in ("login", "index", "settings")}
 PUBLIC = {"/login", "/api/health", "/robots.txt"}
 BY_TOKEN = {"/api/ingest", "/api/heartbeat", "/v1/metrics"}
 HEADERS = {
