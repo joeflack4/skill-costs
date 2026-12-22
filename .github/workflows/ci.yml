@@ -1,4 +1,4 @@
-# Tests every change. On main, it then deploys to Cloud Run if this repo is set up for that (docs/SETUP.md).
+# Tests every change (pull request checks must finish within 10 minutes, see CLAUDE.md). On main, it then deploys to Cloud Run if this repo is set up for that (docs/SETUP.md).
 name: Test and deploy
 
 on:
@@ -13,6 +13,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     services:
       postgres:
         image: postgres:17
@@ -46,15 +47,33 @@ jobs:
       - if: failure()
         run: docker logs app || true
 
-  # The collector also runs on Windows and macOS, so its own tests run there too.
+  # The collector also runs on Windows and macOS, so its own tests run there too. macOS has its own job below.
   collector:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest, ubuntu-latest]
+        os: [windows-latest, ubuntu-latest]
         python: ["3.9", "3.13"]
         exclude: [{ os: ubuntu-latest, python: "3.9" }] # GitHub doesn't offer it there
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with: { python-version: "${{ matrix.python }}" }
+      - run: python tests/smoke_collector.py
+
+  # GitHub's macOS runners can queue for longer than 10 minutes, so these run only after a merge (or by hand),
+  # and the deploy doesn't wait for them.
+  collector-macos:
+    if: github.event_name != 'pull_request'
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.13"]
+    runs-on: macos-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
