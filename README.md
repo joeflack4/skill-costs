@@ -1,3 +1,5 @@
+> ⚠️ **This feature has now moved to my [Mission Control fork](https://github.com/joeflack4/mission-control).**
+
 # Skill costs
 
 See roughly what each of your [Claude Code](https://code.claude.com) skills costs, across all your computers.

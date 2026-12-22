@@ -9,7 +9,9 @@
 <link rel="stylesheet" href="/static/app.css">
 <script src="/static/theme.js"></script>
 </head>
-<body class="min-h-dvh grid place-items-center p-4">
+<body class="min-h-dvh flex flex-col">
+{{notice}}
+<main class="flex-1 grid place-items-center p-4">
 <form method="post" class="card w-full max-w-sm grid gap-4">
   <h1 class="text-lg font-semibold">Skill costs</h1>
   <label class="grid gap-1 text-sm">Password
@@ -18,5 +20,6 @@
   <p class="text-sm empty:hidden" role="alert">{{message}}</p>
   <button class="button primary justify-center">Log in</button>
 </form>
+</main>
 </body>
 </html>
