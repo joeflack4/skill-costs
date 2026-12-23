@@ -1,4 +1,4 @@
-> ⚠️ **This feature has now moved to my [Mission Control fork](https://github.com/joeflack4/mission-control).**
+> ⚠️ **This feature has now moved to my [Mission Control fork](https://github.com/joeflack4/mission-control-center).**
 
 # Skill costs
 

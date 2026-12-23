@@ -55,7 +55,7 @@ def test_every_page_says_the_feature_has_moved(visitor, browser):
     pages = [visitor.get("/login"), visitor.post("/login", data={"password": "wrong"}), browser.http.get("/"), browser.http.get("/settings")]
     for page in pages:
         assert "⚠️ This feature has now moved to my <a" in page.text and ">Mission Control fork</a>." in page.text
-        assert 'href="https://github.com/joeflack4/mission-control" target="_blank" rel="noopener noreferrer"' in page.text
+        assert 'href="https://github.com/joeflack4/mission-control-center" target="_blank" rel="noopener noreferrer"' in page.text
         assert "{{notice}}" not in page.text
 
 
